@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Appointment - Serene Spa</title>
+</head>
+<body>
+
+    <header>
+        <h1>Serene Spa Appointment System</h1>
+        <p>Book your time for relaxation and rejuvenation.</p>
+    </header>
+
+    <nav>
+        <!-- Navigation to other potential static pages -->
+        <a href="#services">Our Services</a> | 
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <hr>
+
+    <main>
+        <h2>Step 1: Select Service and Staff</h2>
+
+        <!-- Booking Form - This is the core of the system -->
+        <form action="/process-booking" method="post">
+            
+            <section id="service-selection">
+                <h3>Choose Your Treatment</h3>
+                
+                <label for="service-type">Service Category (Required):</label><br>
+                <select id="service-type" name="service-type" required>
+                    <option value="">-- Select a Category --</option>
+                    <option value="massage">Massage Therapy</option>
+                    <option value="facial">Facial Treatments</option>
+                    <option value="nail">Nail Care</option>
+                    <option value="body">Body Wraps & Scrubs</option>
+                </select><br><br>
+
+                <label for="specific-service">Specific Service (Required):</label><br>
+                <!-- In a real system, this dropdown would update based on the category chosen above -->
+                <select id="specific-service" name="specific-service" required>
+                    <option value="">-- Select Specific Service --</option>
+                    <option value="sw-massage">Swedish Massage (60 min)</option>
+                    <option value="deep-tissue">Deep Tissue Massage (90 min)</option>
+                    <option value="hydra-facial">Hydrating Facial (45 min)</option>
+                    <option value="manicure">Classic Manicure (30 min)</option>
+                </select><br><br>
+
+                <label for="staff-preference">Staff Preference (Optional):</label><br>
+                <select id="staff-preference" name="staff-preference">
+                    <option value="any">No Preference (First Available)</option>
+                    <option value="elena">Elena (Specializes in Deep Tissue)</option>
+                    <option value="marco">Marco (Specializes in Facials)</option>
+                    <option value="samantha">Samantha (Highly Experienced)</option>
+                </select><br><br>
+            </section>
+
+            <hr>
+
+            <section id="time-selection">
+                <h2>Step 2: Choose Date and Time</h2>
+                
+                <label for="booking-date">Desired Date (Required):</label><br>
+                <!-- Input type "date" provides a calendar interface in most browsers -->
+                <input type="date" id="booking-date" name="booking-date" required><br><br>
+
+                <label for="booking-time">Desired Time Slot (Required):</label><br>
+                <!-- This would usually be a dynamic list of available slots, but here it's static -->
+                <select id="booking-time" name="booking-time" required>
+                    <option value="">-- Select Time Slot --</option>
+                    <option value="0900">9:00 AM</option>
+                    <option value="1030">10:30 AM</option>
+                    <option value="1200">12:00 PM</option>
+                    <option value="1430">2:30 PM</option>
+                    <option value="1600">4:00 PM</option>
+                </select><br><br>
+            </section>
+
+            <hr>
+
+            <section id="personal-details">
+                <h2>Step 3: Your Contact Information</h2>
+                
+                <label for="full-name">Full Name (Required):</label><br>
+                <input type="text" id="full-name" name="full-name" required><br><br>
+
+                <label for="phone">Phone Number (Required):</label><br>
+                <!-- Input type "tel" suggests phone input but still sends as text -->
+                <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required><br><br>
+
+                <label for="email">Email Address (Required for Confirmation):</label><br>
+                <input type="email" id="email" name="email" placeholder="client@email.com" required><br><br>
+
+                <label for="notes">Special Notes/Requests:</label><br>
+                <textarea id="notes" name="notes" rows="4" cols="50" placeholder="e.g., preference for quiet room, recent injuries to note"></textarea><br><br>
+
+                <input type="checkbox" id="reminder-optin" name="reminder-optin" checked>
+                <label for="reminder-optin">Send me a reminder 24 hours before my appointment.</label><br><br>
+            </section>
+            
+            <hr>
+
+            <!-- Final Submission -->
+            <button type="submit">Confirm and Book Appointment</button>
+            <p><small>By clicking 'Confirm and Book,' you agree to our <a href="#cancellation">cancellation policy</a>.</small></p>
+
+        </form>
+    </main>
+
+    <hr id="cancellation">
+
+    <footer>
+        <section id="cancellation-policy">
+            <h3>Cancellation Policy</h3>
+            <p>Appointments must be cancelled or rescheduled at least 24 hours in advance. Failure to do so may result in a 50% service charge.</p>
+        </section>
+        <p>&copy; 2025 Serene Spa. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
